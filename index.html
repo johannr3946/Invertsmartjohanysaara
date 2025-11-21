@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>InverSmart 💙</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>InverSmart 💙</h2>
+    <p class="sub">Creado con mucho amor financiero ✨</p>
+    <h3>Activos</h3>
+
+    {% for key, a in ASSETS.items() %}
+        <a class="activo-card" href="/activo/{{ key }}">
+            <img src="/static/logos/{{ a.img }}" class="logo">
+            <strong>{{ a.name }}</strong>
+            <p>{{ a.msg }}</p>
+        </a>
+    {% endfor %}
+</div>
+
+<div class="content">
+
+    {% if activo_seleccionado %}
+
+        <h1>{{ info.name }} ({{ activo_seleccionado }})</h1>
+
+        <canvas id="chart" width="800" height="300"></canvas>
+
+        <script>
+            const labels = {{ fechas|tojson }};
+            const precios = {{ precios|tojson }};
+            const sma7 = {{ sma7_list|tojson }};
+            const sma14 = {{ sma14_list|tojson }};
+
+            new Chart(document.getElementById("chart"), {
+                type: "line",
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: "Precio",
+                            data: precios,
+                            borderWidth: 2,
+                            tension: 0.3
+                        },
+                        {
+                            label: "SMA 7 días",
+                            data: sma7,
+                            borderWidth: 2,
+                            borderDash: [5, 5]
+                        },
+                        {
+                            label: "SMA 14 días",
+                            data: sma14,
+                            borderWidth: 2,
+                            borderDash: [5, 5]
+                        }
+                    ]
+                }
+            });
+        </script>
+
+        <div class="consejo">
+            💙 Consejito con mucho amor financiero:
+            <br>Invierte en ti igual que inviertes en tus activos ✨
+        </div>
+
+    {% else %}
+
+        <h1>Bienvenido a InverSmart 💙</h1>
+        <p>Selecciona un activo a la izquierda para comenzar ✨</p>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
